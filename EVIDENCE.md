@@ -19,7 +19,7 @@ submit the final CI run as a separate PDF or screenshot.
 - Starting commit: a9fd480fc259b7567138a02adf03784fcf1f5015
 - Reused lab files, tests and examples: calculator.py, check.sh, Dockerfile, test_calculator.py, run.sh, requirements-dev.txt
 - Feature branch and PR: [NAME: coursework, URL: https://github.com/f-ay-az/calculator/pull/8 and saved PR file in evidence/pull_request.png]
-- Self-review: [what you checked in the diff and the outcome]
+- Self-review: Added a multiplication test and had a working result, ran the original pytests verifying the calculator worked, created coursework branch to separate work from main and recorded the starting commit hash so we can trace back to the right time.
 
 ## 2. Test failure, diagnosis and fix
 
