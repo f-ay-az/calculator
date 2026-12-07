@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 name : Prepare deployment artefacts
 
 # Both workflows must be present on the repository ’ s default branch .
@@ -62,3 +63,6 @@ jobs :
           SHA256SUMS
         preserve_order : true
         fail_on_unmatched_files : true
+=======
+#
+>>>>>>> refs/remotes/origin/main
