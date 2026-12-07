@@ -18,7 +18,7 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: a9fd480fc259b7567138a02adf03784fcf1f5015
 - Reused lab files, tests and examples: calculator.py, check.sh, Dockerfile, test_calculator.py, run.sh, requirements-dev.txt
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
+- Feature branch and PR: [NAME: coursework, URL: https://github.com/f-ay-az/calculator/pull/8 and saved PR file in evidence/pull_request.png]
 - Self-review: [what you checked in the diff and the outcome]
 
 ## 2. Test failure, diagnosis and fix
@@ -26,13 +26,22 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: R1, R5 - test_batch_calculator.py, test_multiply()
+- Expected result and actual failure: Input: "multiply", "10", "9", Expected return: "OK", "90", "" Actual failure: NotImplementedError
+- Before/fix commits:
+- Before: 94bb2dc74589da2d96789313eba4d528ddeeaa35
+- Fix: 1c4ca53b0e720ec9024ba8462242f890630f929b
+- Failing/passing local runs:
+- Command: python3 -m pytest -v > evidence/local-before.txt 2>&1
+- Outcomes: 1 failed, 6 passed
+- Saved log path: evidence/local-before.txt
+- Failing CI runs: URL: https://github.com/f-ay-az/calculator/actions/runs/47713610056, matching commit hashes: 94bb2dc74589da2d96789313eba4d528ddeeaa35 and saved files in evidence/ci-before.png and ci-before.txt
+- Passing CI runs: URL: https://github.com/f-ay-az/calculator/actions/runs/47720034166/job/146305310937, matching commit hashes: 1c4ca53b0e720ec9024ba8462242f890630f929b and saved files in evidence/ci-after.png and ci-after.txt
+- CI diagnosis: Event: push, runner: ubuntu-latest, job: tests, failed step: 5, and useful log message: raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+batch_calculator.py:21: NotImplementedError
+FAILED test_batch_calculator.py::test_multiply - NotImplementedError: Complete process_calculation for the coursework
+- Cause and implementation fix: process_calculation() method was unfinished and didn't have error handling implemented. Raised NotImplementedError whenever it was called, which is why test_multiply() failed instead of receiving "90" the expected result.
 
 ## 3. Repeatable checks and local hook
 
